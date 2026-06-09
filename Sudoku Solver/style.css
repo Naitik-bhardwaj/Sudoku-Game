@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(120deg,#eef2ff,#fff7ef);
+  margin: 0;
+  padding: 30px;
+  color: #222;
+}
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(20,20,40,0.08);
+  text-align: center;
+}
+h1 { margin: 0 0 12px; }
+.controls {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  margin-bottom: 12px;
+  flex-wrap:wrap;
+}
+.controls select, .controls button {
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #dfe7ff;
+}
+.controls button {
+  background: #4e6cff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.controls button:hover { filter: brightness(.95); }
+
+.board {
+  width: 540px;
+  max-width: 92vw;
+  margin: 10px auto;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  background: #dbe6ff;
+  padding: 6px;
+  border-radius: 8px;
+  justify-items: stretch;
+}
+
+.cell {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* square */
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(30,40,60,0.04) inset;
+}
+.cell input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: 600;
+  background: transparent;
+  -moz-appearance: textfield;
+}
+.cell input:disabled { color: #0d47a1; background: linear-gradient(180deg,#eef4ff,#f7fbff); }
+.cell input.userfilled { color: #111; }
+.cell.invalid input { background: linear-gradient(180deg,#ffecec,#fff6f6); }
+
+.note { color: #666; margin-top: 8px; font-size: 14px; }
+.message { min-height: 22px; margin-top: 8px; font-weight: 600; color: #084b2d; }
+
+.bold-border-right { border-right: 2px solid #b9c9ff; }
+.bold-border-bottom { border-bottom: 2px solid #b9c9ff; }
+
+/* responsive */
+@media (max-width:720px) {
+  .board { gap: 3px; padding: 4px; }
+  .controls { gap:6px; }
+  .cell input { font-size: 1.1rem; }
+}
